@@ -9,11 +9,9 @@ public class GeradorDeChaves
     private static final int TAMANHO = 2048;
     public static KeyPair geraPar() throws NoSuchAlgorithmException
     {
-        KeyPairGenerator keyGen;
-	    KeyPair chave;
-        keyGen = KeyPairGenerator.getInstance(ALGORITMO_PADRAO);
+        KeyPairGenerator keyGen = KeyPairGenerator.getInstance(ALGORITMO_PADRAO);
         keyGen.initialize(TAMANHO);
-        chave = keyGen.generateKeyPair();
+        KeyPair chave = keyGen.generateKeyPair();
         return chave;
     }
 
