@@ -5,19 +5,16 @@ import java.security.NoSuchAlgorithmException;
 
 public class GeradorDeChaves 
 {
-    public KeyPair geraChave()
+    private static final String ALGORITMO_PADRAO = "RSA";
+    private static final int TAMANHO = 2048;
+    public static KeyPair geraPar() throws NoSuchAlgorithmException
     {
         KeyPairGenerator keyGen;
 	    KeyPair chave;
-        try {
-            keyGen = KeyPairGenerator.getInstance("RSA");
-            keyGen.initialize(2048);
-            chave = keyGen.generateKeyPair();
-            return chave;
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-        }
-		return null;
+        keyGen = KeyPairGenerator.getInstance(ALGORITMO_PADRAO);
+        keyGen.initialize(TAMANHO);
+        chave = keyGen.generateKeyPair();
+        return chave;
     }
 
 
