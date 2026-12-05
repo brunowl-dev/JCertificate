@@ -1,13 +1,20 @@
 package br.com.brunowl.jcertificate.cripto;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Random;
 import java.security.InvalidKeyException;
 import java.security.KeyPair;
 import java.security.NoSuchAlgorithmException;
@@ -95,8 +102,43 @@ public class AssinadorVerificadorTest {
         assertEquals(false, Verificador.verificar(mensagem, assinatura, par1.getPublic()));
     }
 
-    @Test 
-    void verifica_tamanhoChave() throws Exception 
+    private static Path criaArquivo(Path pasta) throws IOException {
+        byte[] conteudo = new byte[20000];
+        new Random(42).nextBytes(conteudo);
+        return Files.write(pasta.resolve("teste.bin"), conteudo);
+    }
+
+    @Test
+    void arquivo_assinaturaValida(@TempDir Path pasta) throws Exception {
+        Path arquivo = criaArquivo(pasta);
+        byte[] assinatura = Assinador.assinarArquivo(arquivo, par1.getPrivate());
+        assertTrue(Verificador.verificarArquivo(arquivo, assinatura, par1.getPublic()));
+    }
+
+    @Test
+    void arquivo_alterado1ByteInvalido(@TempDir Path pasta) throws Exception {
+        Path arquivo = criaArquivo(pasta);
+        byte[] assinatura = Assinador.assinarArquivo(arquivo, par1.getPrivate());
+
+        byte[] conteudo = Files.readAllBytes(arquivo);
+        conteudo[15000] ^= 1; // inverte 1 bit de 1 byte, no meio do 2º bloco
+        Files.write(arquivo, conteudo);
+
+        assertFalse(Verificador.verificarArquivo(arquivo, assinatura, par1.getPublic()));
+    }
+
+    @Test
+    void arquivo_mesmaAssinaturaQueBytes(@TempDir Path pasta) throws Exception {
+        // SHA256withRSA (PKCS#1 v1.5) é determinístico: mesmos dados + mesma chave = mesma assinatura.
+        // Se o loop de leitura tivesse erro (ex.: update(buffer) sem o "lidos"), as assinaturas seriam diferentes.
+        Path arquivo = criaArquivo(pasta);
+        byte[] emBlocos = Assinador.assinarArquivo(arquivo, par1.getPrivate());
+        byte[] deUmaVez = Assinador.assinar(Files.readAllBytes(arquivo), par1.getPrivate());
+        assertArrayEquals(deUmaVez, emBlocos);
+    }
+
+    @Test
+    void verifica_tamanhoChave() throws Exception
     {
         KeyPair chaveTeste = GeradorDeChaves.geraPar();
         RSAPublicKey publica = (RSAPublicKey) chaveTeste.getPublic();

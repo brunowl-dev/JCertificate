@@ -30,7 +30,7 @@ Legenda: `[ ]` pendente · `[x]` concluído · ❓ decisão em aberto (definir a
 - [x] Assinar bytes com a chave privada (`Assinador`)
 - [x] Verificar assinatura de bytes com a chave pública (`Verificador`)
 - [x] Fixar o algoritmo como constante dentro das classes (não receber `String algoritmo` por parâmetro)
-- [ ] Assinar/verificar **arquivo** lendo em blocos (`InputStream` + `update` em loop), sem carregar o arquivo inteiro na memória
+- [x] Assinar/verificar **arquivo** lendo em blocos (`InputStream` + `update` em loop), sem carregar o arquivo inteiro na memória
 - [ ] Derivar/armazenar senha com PBKDF2WithHmacSHA256 (salt aleatório por usuário, muitas iterações)
 - [ ] Cifrar/decifrar a chave privada com AES-GCM, usando chave derivada da senha (salt próprio, separado do salt do login)
 - [ ] Testes JUnit:
@@ -40,7 +40,7 @@ Legenda: `[ ]` pendente · `[x]` concluído · ❓ decisão em aberto (definir a
   - [x] chave pública de outro usuário → inválido
   - [x] assinatura corrompida com tamanho errado → `SignatureException` (tratar como "inválida" na GUI)
   - [x] assinatura com tamanho certo e conteúdo lixo → inválido
-  - [ ] arquivo: assinar → verificar = válido; alterar 1 byte do arquivo → inválido
+  - [x] arquivo: assinar → verificar = válido; alterar 1 byte do arquivo → inválido
   - [ ] senha correta/incorreta (PBKDF2)
   - [ ] chave privada: cifrar → decifrar com senha correta = mesma chave; senha errada → falha
 

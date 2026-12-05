@@ -1,6 +1,9 @@
 # Maven: código compilado e artefatos de build
 target/
 
+# Arquivos de teste
+arquivos-teste/
+
 # Eclipse
 .classpath
 .project
