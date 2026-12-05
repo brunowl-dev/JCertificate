@@ -7,10 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import br.com.brunowl.jcertificate.cripto.Assinador;
-import br.com.brunowl.jcertificate.cripto.GeradorDeChaves;
-import br.com.brunowl.jcertificate.cripto.Verificador;
-
 import java.nio.charset.StandardCharsets;
 import java.security.InvalidKeyException;
 import java.security.KeyPair;
