@@ -12,7 +12,7 @@ Legenda: `[ ]` pendente · `[x]` concluído · ❓ decisão em aberto (definir a
 - [x] Criar repositório no GitHub (`brunowl-dev/JCertificate`)
 - [x] Adicionar dependência `sqlite-jdbc` no `pom.xml`
 - [x] Configurar `pom.xml` (Java 21, encoding UTF-8, JUnit)
-- [ ] Definir estrutura de pacotes (`br.com.brunowl.jcertificate.cripto`, `.modelo`, `.persistencia`, `.ui`)
+- [x] Definir estrutura de pacotes (`br.com.brunowl.jcertificate.cripto`, `.modelo`, `.persistencia`, `.ui`)
 - [x] Criar `.gitignore` (target/, banco .db, arquivos da IDE)
 - [x] README inicial com descrição, escopo por versão e aviso de que é uma **simulação** (sem autoridade certificadora real)
 

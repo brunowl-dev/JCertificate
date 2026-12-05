@@ -1,4 +1,4 @@
-package cripto;
+package br.com.brunowl.jcertificate.cripto;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.NoSuchAlgorithmException;
