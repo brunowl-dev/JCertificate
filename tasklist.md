@@ -26,7 +26,7 @@ Legenda: `[ ]` pendente · `[x]` concluído · ❓ decisão em aberto (definir a
 > Não se calcula o hash separadamente para depois assinar (isso geraria hash duplo):
 > os bytes do arquivo vão direto para `Signature.update(...)`.
 
-- [ ] Gerar par de chaves RSA 2048 (classe `GeradorDeChaves`)
+- [x] Gerar par de chaves RSA 2048 (classe `GeradorDeChaves`)
 - [x] Assinar bytes com a chave privada (`Assinador`)
 - [x] Verificar assinatura de bytes com a chave pública (`Verificador`)
 - [x] Fixar o algoritmo como constante dentro das classes (não receber `String algoritmo` por parâmetro)
