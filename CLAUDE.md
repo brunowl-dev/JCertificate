@@ -8,7 +8,7 @@ Contexto e regras de trabalho para o Claude Code neste projeto. Leia tudo antes 
 
 - Repositório: `brunowl-dev/JCertificate`
 - Projeto Maven: `groupId br.com.brunowl`, `artifactId jcertificate-app`, versão `0.0.1-SNAPSHOT`
-- IDE do autor: VS Code (o projeto foi criado no Eclipse). JDK: 26.
+- IDE do autor: VS Code (o projeto foi criado no Eclipse). Java 21 (definido no `pom.xml`).
 - Gerenciador de dependências: **Maven**
 - Banco: **SQLite** (via `sqlite-jdbc`)
 
