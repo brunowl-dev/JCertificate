@@ -1,4 +1,4 @@
-package cripto;
+package br.com.brunowl.jcertificate.cripto;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;

@@ -1,4 +1,4 @@
-package cripto;
+package br.com.brunowl.jcertificate.cripto;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyPair;
 
