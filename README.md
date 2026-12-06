@@ -21,8 +21,8 @@ O mínimo para o fluxo completo funcionar, já atendendo aos requisitos acima.
 
 - [x] **Projeto Maven configurado** (Java 21 + driver JDBC do SQLite)
 - [x] **Assinar e verificar bytes** com RSA 2048 + SHA-256, com testes (detecta alteração de 1 byte)
-- [ ] **Gerador de chaves** como classe própria da camada `cripto`
-- [ ] **Assinar/verificar arquivos em blocos** (qualquer tamanho, sem carregar tudo na memória; o `SHA256withRSA` já faz o hash internamente)
+- [x] **Gerador de chaves** como classe própria da camada `cripto`
+- [x] **Assinar/verificar arquivos em blocos** (qualquer tamanho, sem carregar tudo na memória; o `SHA256withRSA` já faz o hash internamente)
 - [ ] **Banco SQLite** com tabela de usuários
 - [ ] **Cadastro e login**: senha armazenada como hash PBKDF2WithHmacSHA256 + salt (ver "Decisões de design")
 - [ ] **Geração do par de chaves no cadastro**: chave pública guardada em claro; chave privada guardada **cifrada** com chave derivada da senha do usuário
